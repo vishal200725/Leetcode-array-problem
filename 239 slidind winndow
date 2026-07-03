@@ -1,0 +1,46 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Enter array size
+        int n = sc.nextInt();
+
+        // Array input
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        // Window size
+        int k = sc.nextInt();
+
+        if (k > n) {
+            System.out.println("Invalid window size");
+            return;
+        }
+
+        int sum = 0;
+
+        // First window
+        for (int i = 0; i < k; i++) {
+            sum += arr[i];
+        }
+
+        int maxSum = sum;
+
+        // Slide the window
+        for (int i = k; i < n; i++) {
+            sum = sum - arr[i - k] + arr[i];
+
+            if (sum > maxSum) {
+                maxSum = sum;
+            }
+        }
+
+        System.out.println("Maximum Sum = " + maxSum);
+
+        sc.close();
+    }
+}
