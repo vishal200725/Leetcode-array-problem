@@ -1,0 +1,19 @@
+class Solution {
+    public void rotate(int[] arr, int k) {
+        k%=arr.length;
+       rev(0,arr.length-1,arr);
+        rev(0,k-1,arr);
+		rev(k,arr.length-1,arr);
+		
+        
+    }
+    public void rev(int l,int r,int arr[]){
+        while(l<r){
+            int temp=arr[l];
+            arr[l]=arr[r];
+            arr[r]=temp;
+            l++;
+            r--;
+        }
+    }
+}
